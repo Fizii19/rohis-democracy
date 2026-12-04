@@ -49,9 +49,9 @@ function MemberSection({
   return (
     <fieldset
       disabled={disabled}
-      className="space-y-3 rounded-xl border border-slate-200/80 bg-[#FAFAF9] p-4"
+      className="min-w-0 max-w-full space-y-3 overflow-hidden rounded-xl border border-slate-200/80 bg-[#FAFAF9] p-3.5 sm:p-4"
     >
-      <legend className="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200/80">
+      <legend className="max-w-full truncate rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200/80">
         {title} <span className="font-normal text-slate-500">({hint})</span>
       </legend>
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -60,18 +60,18 @@ function MemberSection({
           required
           defaultValue={defaultNama}
           placeholder="Nama lengkap"
-          className="h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/15 sm:col-span-2"
+          className="h-11 min-w-0 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/15 sm:col-span-2"
         />
         <input
           name={kelasName}
           required
           defaultValue={defaultKelas}
           placeholder="Kelas (cth: XI IPA 1)"
-          className="h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/15"
+          className="h-11 min-w-0 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/15"
         />
       </div>
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <label className="block">
+        <label className="block min-w-0">
           <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             Upload Foto
           </span>
@@ -79,10 +79,10 @@ function MemberSection({
             name={fotoName}
             type="file"
             accept="image/jpeg,image/png,image/webp,image/gif"
-            className="block w-full rounded-xl border border-slate-200 bg-white p-1.5 text-xs text-slate-600 file:mr-2.5 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-slate-700 hover:file:bg-slate-200"
+            className="block w-full max-w-full rounded-xl border border-slate-200 bg-white p-1.5 text-xs text-slate-600 file:mr-2.5 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-slate-700 hover:file:bg-slate-200"
           />
         </label>
-        <label className="block">
+        <label className="block min-w-0">
           <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             atau URL Foto
           </span>
@@ -91,7 +91,7 @@ function MemberSection({
             type="url"
             defaultValue={defaultUrl}
             placeholder="https://..."
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/15"
+            className="h-11 min-w-0 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/15"
           />
         </label>
       </div>
@@ -178,7 +178,7 @@ export default function CandidateManager({
   return (
     <div className="grid items-start gap-6 lg:grid-cols-12">
       {/* Form Column */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6 lg:col-span-7">
+      <section className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-6 lg:col-span-7">
         <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-4">
           <span className="flex size-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
             <UserPlus className="size-4" aria-hidden="true" />
@@ -360,7 +360,7 @@ export default function CandidateManager({
       </section>
 
       {/* Existing Teams List Column */}
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <section className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-6 lg:col-span-5">
         <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">

@@ -26,14 +26,15 @@ export default function LogoutButton() {
       type="button"
       onClick={handleLogout}
       disabled={loading}
-      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
+      aria-label="Keluar dari panel admin"
+      className="inline-flex size-9 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-3"
     >
       {loading ? (
         <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
       ) : (
         <LogOut className="size-3.5" aria-hidden="true" />
       )}
-      <span>Keluar</span>
+      <span className="hidden sm:inline">Keluar</span>
     </button>
   );
 }

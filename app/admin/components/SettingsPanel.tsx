@@ -29,8 +29,8 @@ function Toggle({
   description: string;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-xl border border-slate-200/80 bg-[#FAFAF9] p-4">
-      <div>
+    <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200/80 bg-[#FAFAF9] p-4 sm:gap-4">
+      <div className="min-w-0">
         <p className="text-sm font-semibold text-slate-900">{label}</p>
         <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
           {description}
