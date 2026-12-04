@@ -1,3 +1,41 @@
+# Project Context: Sistem Pemilihan Ketua IRMA
+
+## Tech Stack
+- **Framework:** Next.js 15/16 (App Router, TypeScript)
+- **Styling:** Tailwind CSS
+- **Database:** Supabase (PostgreSQL) via `@supabase/supabase-js`
+- **Icons:** `lucide-react`
+
+## Architecture & Security Rules
+1. **Server-Side Database Access Only:**
+   - All database queries and mutations MUST run inside Next.js Server Actions or Route Handlers using `SUPABASE_SERVICE_ROLE_KEY`.
+   - NEVER expose `SUPABASE_SERVICE_ROLE_KEY` to the client bundle.
+   - Reference `schema.sql` for exact table and column names.
+
+2. **Authentication Flow (NIS Only - No Password/OTP):**
+   - Do NOT use Supabase Auth.
+   - Step 1: User submits `nis`. Server checks `voters` table. If `has_voted` is `true`, reject immediately with the timestamp.
+   - Step 2: Return `id`, `nama`, and `kelas` to UI for user confirmation ("Apakah data ini benar milik kamu?").
+   - Step 3: Upon confirmation, sign a lightweight session token (using `jose` or HMAC SHA-256 with `SESSION_SECRET`) containing `voter_id` and store it in an `HttpOnly`, `SameSite=Lax` cookie (`irma_voter_session`).
+   - Implement simple in-memory or header-based rate limiting on the NIS lookup action to prevent rapid NIS enumeration.
+
+3. **Voting Integrity:**
+   - Before rendering the ballot or accepting a vote, verify `settings.is_voting_open === true`.
+   - Execute voting exclusively by calling the PostgreSQL RPC function `submit_vote(p_voter_id, p_candidate_id)`.
+   - After a successful vote, clear the `irma_voter_session` cookie and redirect to `/terima-kasih`.
+
+4. **Admin Access:**
+   - Protect `/admin` routes using a simple password check against `process.env.ADMIN_PASSWORD` stored in a separate `HttpOnly` cookie (`irma_admin_session`).
+
+## Environment Variables Required
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `SESSION_SECRET`
+- `ADMIN_PASSWORD`
+
+
+- **Next.js Config Rule:** `cacheComponents` is enabled in Next.js config. NEVER use `export const dynamic = "force-dynamic"`. Wrap dynamic data/cookie access inside `<Suspense>` boundaries if required by Next.js build.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
