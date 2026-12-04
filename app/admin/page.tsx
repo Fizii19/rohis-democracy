@@ -15,6 +15,8 @@ import {
 import AdminLogin from "@/app/admin/components/AdminLogin";
 import AdminShell, { type AdminTabId } from "@/app/admin/components/AdminShell";
 import CandidateManager from "@/app/admin/components/CandidateManager";
+import DeleteAllVotersButton from "@/app/admin/components/DeleteAllVotersButton";
+import ResetVotesControl from "@/app/admin/components/ResetVotesControl";
 import SettingsPanel from "@/app/admin/components/SettingsPanel";
 import VoterEditDialog from "@/app/admin/components/VoterEditDialog";
 import VoterImporter from "@/app/admin/components/VoterImporter";
@@ -269,6 +271,7 @@ function VoterList({
   classes,
   page,
   total,
+  allVotersTotal,
   totalPages,
 }: {
   voters: VoterRow[];
@@ -277,6 +280,7 @@ function VoterList({
   classes: string[];
   page: number;
   total: number;
+  allVotersTotal: number;
   totalPages: number;
 }) {
   const start = total === 0 ? 0 : (page - 1) * VOTERS_PER_PAGE + 1;
@@ -293,18 +297,21 @@ function VoterList({
 
   return (
     <section className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-6">
-      <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-4">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-          <Users className="size-4" aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Daftar Pemilih Tetap
-          </p>
-          <h2 className="text-base font-bold tracking-tight text-slate-900">
-            Data Pemilih ({total})
-          </h2>
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="flex items-center gap-2.5">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <Users className="size-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Daftar Pemilih Tetap
+            </p>
+            <h2 className="text-base font-bold tracking-tight text-slate-900">
+              Data Pemilih ({total})
+            </h2>
+          </div>
         </div>
+        <DeleteAllVotersButton totalVoters={allVotersTotal} />
       </div>
 
       <form
@@ -633,17 +640,21 @@ async function AdminContent({
       electionTitle={settings.election_title}
     >
       {activeTab === "ringkasan" && (
-        <StatsSection
-          total={total}
-          voted={voted}
-          candidates={candidates}
-          totalVotes={totalVotes}
-        />
+        <div className="space-y-6">
+          <StatsSection
+            total={total}
+            voted={voted}
+            candidates={candidates}
+            totalVotes={totalVotes}
+          />
+          <ResetVotesControl totalVotes={totalVotes} votedCount={voted} />
+        </div>
       )}
 
       {activeTab === "kontrol" && (
-        <div className="max-w-2xl">
+        <div className="max-w-2xl space-y-6">
           <SettingsPanel settings={settings} />
+          <ResetVotesControl totalVotes={totalVotes} votedCount={voted} />
         </div>
       )}
 
@@ -660,6 +671,7 @@ async function AdminContent({
               classes={KELAS_LEVELS}
               page={page}
               total={voterTotal}
+              allVotersTotal={total}
               totalPages={voterTotalPages}
             />
           </div>

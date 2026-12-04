@@ -185,3 +185,67 @@ export async function updateVoter(
   return { status: "ok", message: "Data pemilih berhasil diperbarui." };
 }
 
+export type DeleteVoterResult =
+  | { status: "ok"; message: string }
+  | { status: "error"; message: string };
+
+export async function deleteVoter(voterId: string): Promise<DeleteVoterResult> {
+  if (!(await isAdminRequest())) {
+    return { status: "error", message: "Sesi admin tidak valid." };
+  }
+
+  const id = voterId.trim();
+  if (!UUID_RE.test(id)) {
+    return { status: "error", message: "Data pemilih tidak valid." };
+  }
+
+  const { error } = await supabaseAdmin.from("voters").delete().eq("id", id);
+
+  if (error) {
+    console.error("[admin/voters] Hapus voter gagal:", {
+      code: error.code,
+      message: error.message,
+      details: error.details,
+      hint: error.hint,
+    });
+    return { status: "error", message: "Gagal menghapus data pemilih." };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/bilik-suara");
+  revalidatePath("/admin");
+  return { status: "ok", message: "Pemilih berhasil dihapus dari DPT." };
+}
+
+export async function deleteAllVoters(): Promise<DeleteVoterResult> {
+  if (!(await isAdminRequest())) {
+    return { status: "error", message: "Sesi admin tidak valid." };
+  }
+
+  const { error } = await supabaseAdmin
+    .from("voters")
+    .delete()
+    .not("id", "is", null);
+
+  if (error) {
+    console.error("[admin/voters] Hapus seluruh DPT gagal:", {
+      code: error.code,
+      message: error.message,
+      details: error.details,
+      hint: error.hint,
+    });
+    return {
+      status: "error",
+      message: "Gagal menghapus seluruh daftar pemilih.",
+    };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/bilik-suara");
+  revalidatePath("/admin");
+  return {
+    status: "ok",
+    message: "Seluruh daftar pemilih (DPT) berhasil dihapus.",
+  };
+}
+

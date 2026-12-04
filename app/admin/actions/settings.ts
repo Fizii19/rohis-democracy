@@ -60,7 +60,62 @@ export async function updateSettings(
     return { status: "error", message: "Gagal menyimpan pengaturan." };
   }
 
-  revalidatePath("/admin");
   revalidatePath("/");
+  revalidatePath("/bilik-suara");
+  revalidatePath("/admin");
+
   return { status: "ok" };
+}
+
+export type ResetVotesResult =
+  | { status: "ok"; message: string }
+  | { status: "error"; message: string };
+
+export async function resetVotingResults(): Promise<ResetVotesResult> {
+  if (!(await isAdminRequest())) {
+    return { status: "error", message: "Sesi admin tidak valid." };
+  }
+
+  const { error: deleteVotesError } = await supabaseAdmin
+    .from("votes")
+    .delete()
+    .not("id", "is", null);
+
+  if (deleteVotesError) {
+    console.error("[admin/settings] Gagal menghapus votes:", {
+      code: deleteVotesError.code,
+      message: deleteVotesError.message,
+      details: deleteVotesError.details,
+      hint: deleteVotesError.hint,
+    });
+    return { status: "error", message: "Gagal menghapus data suara masuk." };
+  }
+
+  const { error: resetVotersError } = await supabaseAdmin
+    .from("voters")
+    .update({ has_voted: false, voted_at: null })
+    .not("id", "is", null);
+
+  if (resetVotersError) {
+    console.error("[admin/settings] Gagal mereset status voters:", {
+      code: resetVotersError.code,
+      message: resetVotersError.message,
+      details: resetVotersError.details,
+      hint: resetVotersError.hint,
+    });
+    return {
+      status: "error",
+      message:
+        "Suara masuk berhasil dihapus, tetapi gagal mereset status memilih pemilih.",
+    };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/bilik-suara");
+  revalidatePath("/admin");
+
+  return {
+    status: "ok",
+    message: "Seluruh hasil voting berhasil direset ke 0.",
+  };
 }
