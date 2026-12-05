@@ -1,7 +1,7 @@
 # UI/UX & Design Guidelines — Editorial Modern & Clean Civic Tech
 
 ## Aesthetic Direction
-- **Identity:** IRMA SMKN 1 Banjar — Modern, editorial, trustworthy, high-contrast, mobile-first civic tech.
+- **Identity:** Rohis SMKN 1 Banjar — Modern, editorial, trustworthy, high-contrast, mobile-first civic tech.
 - **Anti-Slop Principles:**
   - No stacked heavy cards, thick borders, or decorative dark-green dotted/gradient backgrounds.
   - Ultra-thin surfaces (`border-slate-200/80`) with subtle elevation (`shadow-xs`) on a clean `#FAFAF9` Stone 50 canvas.
@@ -22,7 +22,7 @@
    - Centered vertical/horizontal single-purpose layout (`min-h-[100dvh] flex flex-col justify-between`) inside `max-w-md mx-auto px-4` for `/` and `/admin` login.
 
 2. **Landing Page (`/`):**
-   - Minimalist top bar: Organization name (`IRMA SMKN 1 Banjar`), election title, and compact status pill (`● Bilik Dibuka` / `● Bilik Ditutup`).
+   - Minimalist top bar: Organization name (`Rohis SMKN 1 Banjar`), election title, and compact status pill (`● Bilik Dibuka` / `● Bilik Ditutup`).
    - Single-purpose NIS input (`h-14 text-lg tracking-widest font-mono text-center`) and full-width CTA (`h-12 rounded-xl`).
    - Post-lookup identity confirmation styled as a clean **Digital Pass** displaying Nama, Kelas, and NIS, with side-by-side `"Bukan Saya"` and `"Masuk Bilik Suara"` actions.
 

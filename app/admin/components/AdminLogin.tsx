@@ -46,7 +46,7 @@ export default function AdminLogin() {
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                IRMA SMKN 1 Banjar
+                Rohis SMKN 1 Banjar
               </p>
               <p className="text-sm font-bold tracking-tight text-slate-900">
                 Panel Panitia
@@ -130,7 +130,7 @@ export default function AdminLogin() {
 
         <footer className="border-t border-slate-200/80 pt-4 text-center">
           <p className="text-xs text-slate-500">
-            Sistem Pemilihan Ketua IRMA SMKN 1 Banjar
+            Sistem Pemilihan Ketua Rohis SMKN 1 Banjar
           </p>
         </footer>
       </div>

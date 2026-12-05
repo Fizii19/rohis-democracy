@@ -92,7 +92,7 @@ async function BilikSuaraContent() {
       <div className="mx-auto max-w-5xl px-4 py-8">
         <div className="mb-8 max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            {settings?.election_title ?? "Pemilihan Ketua IRMA"}
+            {settings?.election_title ?? "Pemilihan Ketua Rohis"}
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Pilih Tim Kandidat
@@ -154,7 +154,7 @@ export default function Page() {
             </span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                IRMA SMKN 1 Banjar
+                Rohis SMKN 1 Banjar
               </p>
               <p className="text-sm font-bold tracking-tight text-slate-900">
                 Bilik Suara Digital

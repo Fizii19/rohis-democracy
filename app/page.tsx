@@ -9,7 +9,7 @@ async function getSettings(): Promise<ElectionSettings> {
   const fallback: ElectionSettings = {
     is_voting_open: false,
     show_live_count: false,
-    election_title: "Pemilihan Ketua IRMA",
+    election_title: "Pemilihan Ketua Rohis",
   };
   try {
     const { data, error } = await supabaseAdmin
@@ -42,7 +42,7 @@ export default async function Home() {
             </span>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                IRMA SMKN 1 Banjar
+                Rohis SMKN 1 Banjar
               </p>
               <h1 className="mt-0.5 text-sm font-bold tracking-tight text-slate-900">
                 {settings.election_title}

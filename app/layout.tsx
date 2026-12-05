@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pemilihan Ketua IRMA — SMKN 1 Banjar",
+  title: "Pemilihan Ketua Rohis — SMKN 1 Banjar",
   description:
-    "Sistem pemilihan Ketua IRMA SMKN 1 Banjar secara daring, aman, dan rahasia.",
+    "Sistem pemilihan Ketua Rohis SMKN 1 Banjar secara daring, aman, dan rahasia.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

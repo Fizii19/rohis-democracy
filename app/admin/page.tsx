@@ -593,7 +593,7 @@ async function AdminContent({
   const settings = (settingsRes.data as ElectionSettings | null) ?? {
     is_voting_open: false,
     show_live_count: false,
-    election_title: "Pemilihan Ketua IRMA",
+    election_title: "Pemilihan Ketua Rohis",
   };
 
   for (const [label, result] of [

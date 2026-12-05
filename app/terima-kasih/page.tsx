@@ -84,7 +84,7 @@ async function ThankYouContent({ searchParams }: { searchParams: SearchParams })
               Penyelenggara
             </dt>
             <dd className="text-xs font-semibold text-slate-700">
-              IRMA SMKN 1 Banjar
+              Rohis SMKN 1 Banjar
             </dd>
           </div>
         </dl>
@@ -129,10 +129,10 @@ export default function Page({ searchParams }: { searchParams: SearchParams }) {
           </span>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              IRMA SMKN 1 Banjar
+              Rohis SMKN 1 Banjar
             </p>
             <p className="text-sm font-bold tracking-tight text-slate-900">
-              Pemilihan Ketua IRMA
+              Pemilihan Ketua Rohis
             </p>
           </div>
         </div>

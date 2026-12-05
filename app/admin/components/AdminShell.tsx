@@ -116,7 +116,7 @@ export default function AdminShell({
 
             <div className="min-w-0">
               <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                IRMA SMKN 1 Banjar
+                Rohis SMKN 1 Banjar
               </p>
               <p className="truncate text-sm font-bold tracking-tight text-slate-900">
                 Panel Panitia
@@ -176,7 +176,7 @@ export default function AdminShell({
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                    IRMA SMKN 1 Banjar
+                    Rohis SMKN 1 Banjar
                   </p>
                   <p className="truncate text-sm font-bold text-slate-900">
                     Menu Panitia
